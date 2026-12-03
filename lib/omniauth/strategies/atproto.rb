@@ -22,9 +22,11 @@ module OmniAuth
       option :scope, 'atproto'
       option :pkce, true
 
+      uid { access_token.params['sub'] }
+
       info do
         {
-          did: @access_token.params['sub'],
+          did: access_token.params['sub'],
           pds_host: options.client_options.site
         }
       end
